@@ -111,6 +111,20 @@ This is an educational simulation. Potentiometers are used to generate simulated
 
 The SoC calculation is a simplified voltage-based estimate and is not a calibrated battery fuel-gauge algorithm.
 
+
+## Future Improvements
+
+Potential future developments include:
+
+- Integration of real voltage, current, and temperature sensors.
+- Implementation of a more accurate State of Charge (SoC) estimation algorithm.
+- Battery State of Health (SoH) monitoring.
+- CAN bus communication for integration with other embedded systems.
+- Data logging and graphical monitoring interface.
+- Cell balancing and advanced battery protection strategies.
+
+
+
 ## Author
 
 **Mohamed Raslen Chebbi**
