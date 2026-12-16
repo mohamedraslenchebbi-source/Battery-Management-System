@@ -27,6 +27,33 @@ Three potentiometers simulate battery sensors, allowing interactive adjustment o
 | Potentiometer 3 | A2 | Battery temperature simulation |
 | Status LED | PC13 | System status indication |
 
+
+The following diagram illustrates the architecture and monitoring workflow of the simulated Battery Management System.
+
+```mermaid
+flowchart TD
+    A["Voltage Simulation<br/>Potentiometer 1"] --> D["STM32 Blue Pill"]
+    B["Current Simulation<br/>Potentiometer 2"] --> D
+    C["Temperature Simulation<br/>Potentiometer 3"] --> D
+
+    D --> E["Analog Data Acquisition<br/>ADC: PA0, PA1, PA2"]
+    E --> F["Monitoring and Processing"]
+
+    F --> G["State of Charge Estimation"]
+    F --> H["Protection Logic"]
+
+    H --> I{"Abnormal Condition?"}
+    I -->|Yes| J["WARNING"]
+    I -->|No| K["NORMAL"]
+
+    J --> L["Status LED"]
+    K --> L
+
+    J --> M["Serial Monitor"]
+    K --> M
+```
+
+
 ## Main Features
 
 - Real-time monitoring of simulated battery voltage.
