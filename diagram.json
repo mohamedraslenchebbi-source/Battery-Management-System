@@ -1,0 +1,54 @@
+
+{
+  "version": 1,
+  "author": "Raslen",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "stm32",
+      "top": -106.96,
+      "left": -3.63,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -30.1,
+      "left": 211,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 373.1,
+      "left": -0.2,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot3",
+      "top": 8.3,
+      "left": -144.2,
+      "attrs": { "value": "512" }
+    }
+  ],
+  "connections": [
+    ["pot1:SIG", "stm32:A0", "green", []],
+    ["pot1:VCC", "stm32:3V3.1", "red", []],
+    ["pot1:GND", "stm32:GND.1", "black", []],
+    ["pot2:SIG", "stm32:A1", "green", []],
+    ["pot2:VCC", "stm32:3V3.1", "red", []],
+    ["pot2:GND", "stm32:GND.1", "black", []],
+    ["pot3:SIG", "stm32:A2", "green", []],
+    ["pot3:VCC", "stm32:3V3.1", "red", []],
+    ["pot3:GND", "stm32:GND.1", "black", []],
+    ["stm32:A10", "$serialMonitor:TX", "green", []],
+    ["stm32:A9", "$serialMonitor:RX", "green", []]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "dependencies": {}
+}
